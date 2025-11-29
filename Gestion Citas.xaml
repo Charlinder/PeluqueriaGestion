@@ -1,0 +1,189 @@
+﻿<Window x:Class="Peluqueria.Gestion_Citas"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Peluqueria"
+        mc:Ignorable="d"
+        Title="Gestion_Citas" Height="700" Width="1000">
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,5,0,0"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="Background" Value="#333A4C"/>
+            <Setter Property="BorderBrush" Value="#4A5568"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="DatePicker">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="BotonRedondeado" TargetType="Button">
+            <Setter Property="Background" Value="#FFD36F"/>
+            <Setter Property="Foreground" Value="#222831"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFC65C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0">
+            <Border.Background>
+                <ImageBrush ImageSource="/img/fondoLogin.jpg" Stretch="UniformToFill" Opacity="0.8"/>
+            </Border.Background>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
+                <TextBlock Text="CITAS" Foreground="White" FontSize="30" FontWeight="ExtraBold" TextAlignment="Center"/>
+                <TextBlock Text="Panel de Control" Foreground="White" FontSize="16" TextAlignment="Center" Margin="0,0,0,30"/>
+
+                <Button x:Name="btnVolver" Content="VOLVER AL LOGIN"
+                        Click="btnVolver_Click"
+                        Style="{StaticResource BotonRedondeado}"
+                        Width="180" Height="40" Margin="0,50,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Background="#2C3446">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="GESTIÓN DE CITAS" Foreground="#FFD36F" 
+                       FontSize="20" FontWeight="Bold" Margin="20,15,0,10"/>
+
+            <Grid Grid.Row="1" Margin="20,0,20,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,0">
+                    <Label Content="CLIENTE"/>
+                    <ComboBox x:Name="cmbCliente" DisplayMemberPath="nombre" SelectedValuePath="id_cliente"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,10,0">
+                    <Label Content="EMPLEADO"/>
+                    <ComboBox x:Name="cmbEmpleado" DisplayMemberPath="nombre" SelectedValuePath="id_empleado"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,0">
+                    <Label Content="FECHA"/>
+                    <DatePicker x:Name="dpFecha"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,10,0">
+                    <Label Content="HORA (HH:MM)"/>
+                    <TextBox x:Name="txtHora" MaxLength="5"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,10,0">
+                    <Label Content="ESTADO"/>
+                    <ComboBox x:Name="cmbEstado">
+                        <ComboBoxItem Content="Pendiente" IsSelected="True"/>
+                        <ComboBoxItem Content="Completada"/>
+                        <ComboBoxItem Content="Cancelada"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Row="0" Grid.Column="2" Grid.RowSpan="3" Margin="10,0,0,0">
+                    <Label Content="SERVICIOS (Selección Múltiple)"/>
+                    <ListBox x:Name="lstServicios" Height="135" SelectionMode="Multiple"
+                             DisplayMemberPath="nombre" SelectedValuePath="id_servicio"
+                             Background="#333A4C" Foreground="#CCCCCC" BorderBrush="#4A5568"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" 
+                            HorizontalAlignment="Center" Margin="0,20,0,0">
+
+                    <Button x:Name="btnCrear" Content="AGENDAR CITA" Click="btnCrear_Click"
+                            Style="{StaticResource BotonRedondeado}" Width="150" Margin="5"/>
+
+                    <Button x:Name="btnActualizar" Content="ACTUALIZAR" Click="btnActualizar_Click"
+                            Style="{StaticResource BotonRedondeado}" Width="150" Margin="5"/>
+
+                    <Button x:Name="btnBorrar" Content="BORRAR" Click="btnBorrar_Click"
+                            Style="{StaticResource BotonRedondeado}" Width="150" Margin="5" Background="#FF6F6F"/>
+
+                    <Button x:Name="btnLimpiar" Content="LIMPIAR CAMPOS" Click="btnLimpiar_Click"
+                            Style="{StaticResource BotonRedondeado}" Width="150" Margin="5" Background="#A0AEC0"/>
+                </StackPanel>
+            </Grid>
+
+            <DataGrid Grid.Row="2" x:Name="dgCitas" AutoGenerateColumns="False" 
+                      Margin="20,10,20,20" IsReadOnly="True"
+                      SelectionChanged="dgCitas_SelectionChanged"
+                      Background="#333A4C" RowBackground="#333A4C" AlternatingRowBackground="#3E4759"
+                      Foreground="#CCCCCC" HeadersVisibility="Column" BorderBrush="#4A5568">
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#222831"/>
+                        <Setter Property="Foreground" Value="#FFD36F"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="Padding" Value="10,5"/>
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40"/>
+                    <DataGridTextColumn Header="Fecha" Binding="{Binding FechaStr}" Width="90"/>
+                    <DataGridTextColumn Header="Hora" Binding="{Binding Hora}" Width="60"/>
+                    <DataGridTextColumn Header="Cliente" Binding="{Binding Cliente}" Width="*"/>
+                    <DataGridTextColumn Header="Empleado" Binding="{Binding Empleado}" Width="*"/>
+                    <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="80"/>
+                    <DataGridTextColumn Header="Servicios" Binding="{Binding ServiciosConcatenados}" Width="2*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</Window>

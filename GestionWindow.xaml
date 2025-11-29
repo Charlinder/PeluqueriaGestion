@@ -1,0 +1,169 @@
+﻿<Window x:Class="Peluqueria.GestionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Peluqueria"
+        mc:Ignorable="d"
+        Title="GestionWindow" Height="650" Width="800"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="Background" Value="#333A4C"/>
+            <Setter Property="Opacity" Value="1.0"/>
+            <Setter Property="BorderBrush" Value="#4A5568"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,10,0,0"/>
+        </Style>
+        <Style TargetType="PasswordBox">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="Background" Value="#333A4C"/>
+            <Setter Property="Opacity" Value="1.0"/>
+            <Setter Property="BorderBrush" Value="#4A5568"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,10,0,0"/>
+        </Style>
+
+        <Style x:Key="BotonRedondeado" TargetType="Button">
+            <Setter Property="Background" Value="#FFD36F"/>
+            <Setter Property="Foreground" Value="#222831"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                            CornerRadius="8"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFC65C"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FFB949"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0">
+            <Border.Background>
+                <ImageBrush ImageSource="/img/fondoLogin.jpg" 
+                            Stretch="UniformToFill" 
+                            Opacity="0.8"/>
+            </Border.Background>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
+                <TextBlock Text="ADMINISTRACION"
+                           Foreground="White"
+                           FontSize="30"
+                           FontWeight="ExtraBold"
+                           TextAlignment="Center"
+                           Margin="0,0,0,10"/>
+                <TextBlock Text="."
+                           Foreground="White"
+                           FontSize="16"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,30"/>
+                <!--
+                <Image Source="/Peluqueria;component/imagenes/settings_icon.png" 
+                       Width="150" Height="150" Margin="0,20,0,0"/>-->
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Background="#2C3446">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="15,15,20,0">
+                <TextBlock Text="CRUD USUARIOS" Foreground="#FFD36F" VerticalAlignment="Center" FontSize="16" FontWeight="Bold"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="412">
+
+                <Label Content="USUARIO (LOGIN)"/>
+                <TextBox x:Name="txtNombre" Tag="Login del usuario a modificar"/>
+
+                <Label Content="CONTRASEÑA"/>
+                <PasswordBox x:Name="pwdContra" Tag="Contraseña del usuario"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,10">
+                    <Button x:Name="btnAceptar" Content="AÑADIR NUEVO USUARIO" 
+                            Style="{StaticResource BotonRedondeado}" 
+                            Width="250" 
+                            Click="btnAceptar_Click"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+                    <Button x:Name="btnActualizar" Content="ACTUALIZAR CONTRASEÑA" 
+                            Style="{StaticResource BotonRedondeado}" 
+                            Margin="0,0,10,0" 
+                            Width="220" 
+                            Click="btnActualizar_Click"/>
+                    <Button x:Name="btnBorrar" Content="BORRAR USUARIO" 
+                            Style="{StaticResource BotonRedondeado}" 
+                            Width="180" 
+                            Click="btnBorrar_Click"/>
+                </StackPanel>
+
+                <Label Content="LISTA DE USUARIOS" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                <ListBox x:Name="lstBxUsuarios"
+                         FontSize="14"
+                         FontWeight="SemiBold"
+                         Background="#333A4C"
+                         Foreground="#CCCCCC"
+                         BorderBrush="#4A5568"
+                         BorderThickness="1"
+                         Margin="0,5,0,0"
+                         Height="150" 
+                         Width="280"
+                         HorizontalAlignment="Center"
+                         SelectionChanged="lstBxUsuarios_SelectionChanged"/>
+
+                <Button x:Name="btnVolverLogin"
+                        Content="VOLVER AL LOGIN"
+                        Click="btnVolverLogin_Click"
+                        Margin="0,20,0,0"
+                        Width="200"
+                        Height="45"
+                        Style="{StaticResource BotonRedondeado}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
